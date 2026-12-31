@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accountability Survey — Prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>Accountability Survey</h1>
+    <p class="prototype-badge">Prototype — no responses are collected or transmitted</p>
+  </header>
+
+  <main>
+    <!-- Introduction -->
+    <section id="intro-screen" class="screen" aria-labelledby="intro-heading">
+      <h2 id="intro-heading">About this survey</h2>
+      <p>
+        This is an independent accountability and forecasting exercise. It is
+        <strong>not</strong> representative polling, and its results are not
+        election projections.
+      </p>
+      <p>
+        Each question asks you to forecast the level of progress you expect the
+        Democratic Party to achieve toward a stated objective by
+        December&nbsp;31,&nbsp;2027.
+      </p>
+      <p>
+        There are 3 questions. Your selections are kept only in this browser
+        tab and are never stored or transmitted.
+      </p>
+      <button type="button" class="btn" id="start-btn">Begin survey</button>
+    </section>
+
+    <!-- Survey -->
+    <section id="survey-screen" class="screen" hidden aria-labelledby="question-heading">
+      <p id="progress" class="progress" role="status">Question 1 of 3</p>
+
+      <div class="card">
+        <h2 id="question-heading" class="framing"></h2>
+        <p id="question-objective" class="objective"></p>
+        <fieldset id="prediction-fieldset">
+          <legend class="visually-hidden">Level of progress expected</legend>
+          <div id="prediction-options"></div>
+        </fieldset>
+      </div>
+
+      <div class="card follow-up" id="follow-up-card" hidden>
+        <h3 id="follow-up-heading">Primary anticipated reason</h3>
+        <p id="follow-up-prompt"></p>
+        <fieldset id="follow-up-fieldset">
+          <legend class="visually-hidden">Primary anticipated reason</legend>
+          <div id="follow-up-options"></div>
+        </fieldset>
+      </div>
+
+      <div class="nav">
+        <button type="button" class="btn btn-secondary" id="prev-btn">Previous</button>
+        <button type="button" class="btn" id="next-btn" disabled>Next</button>
+      </div>
+      <p id="hint" class="hint" hidden>Select an answer to continue.</p>
+    </section>
+
+    <!-- Review -->
+    <section id="review-screen" class="screen" hidden aria-labelledby="review-heading">
+      <h2 id="review-heading">Review your predictions</h2>
+      <p class="review-note">
+        This is a prototype. Nothing has been saved or transmitted.
+      </p>
+      <ol id="review-list" class="review-list"></ol>
+      <div class="nav">
+        <button type="button" class="btn btn-secondary" id="review-back-btn">
+          Back to questions
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Prototype for demonstration only. No responses are collected, stored, or transmitted.</p>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
